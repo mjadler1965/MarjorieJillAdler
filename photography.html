@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>Photography — Marjorie J. Adler</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="section">
+    <h2>Photography</h2>
+    <div class="controls">
+      <div class="search">
+        <input id="q" type="search" placeholder="Search photos..." autocomplete="off" />
+      </div>
+      <div class="filters">
+        <select id="tag" aria-label="Filter by tag"></select>
+        <select id="loc" aria-label="Filter by location"></select>
+      </div>
+    </div>
+    <div id="grid" class="gallery" aria-label="Photo gallery grid"></div>
+  </section>
+</main>
+
+<script>
+(async function(){
+  const photos = await Site.loadJSON("data/photos.json");
+  const tags = [...new Set(photos.flatMap(p => p.tags || []))].sort();
+  const locs = [...new Set(photos.map(p => p.location).filter(Boolean))].sort();
+  Site.buildOptions(document.getElementById("tag"), tags, "all");
+  Site.buildOptions(document.getElementById("loc"), locs, "all");
+
+  const grid = document.getElementById("grid");
+  function apply(){
+    const q = document.getElementById("q").value;
+    const tag = document.getElementById("tag").value;
+    const loc = document.getElementById("loc").value;
+    const filtered = photos.filter(p =>
+      Site.matchesQuery(p, q) &&
+      (tag==="all" || (p.tags||[]).includes(tag)) &&
+      (loc==="all" || p.location===loc)
+    );
+    Site.renderTiles(filtered, grid, (p)=>`photo.html?id=${encodeURIComponent(p.id)}`);
+  }
+  document.getElementById("q").addEventListener("input", apply);
+  document.getElementById("tag").addEventListener("change", apply);
+  document.getElementById("loc").addEventListener("change", apply);
+  apply();
+})().catch(console.error);
+</script>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>Itineraries — Marjorie J. Adler</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="section">
+    <h2>Itineraries</h2>
+    <p class="sub" style="margin-top:0">Adaptable, art-and-food-forward travel plans. Built to leave room for surprise.</p>
+    <div class="controls">
+      <div class="search">
+        <input id="q" type="search" placeholder="Search itineraries..." autocomplete="off" />
+      </div>
+    </div>
+    <div id="grid" class="gallery" aria-label="Itinerary grid"></div>
+  </section>
+</main>
+
+<script>
+(async function(){
+  const items = await Site.loadJSON("data/itineraries.json");
+  const grid = document.getElementById("grid");
+  function matches(it, q){
+    if(!q) return true;
+    q = q.toLowerCase().trim();
+    const hay = [it.title, it.excerpt, (it.tags||[]).join(" "), (it.content||[]).join(" ")].join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+  function apply(){
+    const q = document.getElementById("q").value;
+    const filtered = items.slice().sort((a,b)=> new Date(b.date)-new Date(a.date)).filter(it => matches(it,q));
+    grid.innerHTML = filtered.map(it => `
+      <a class="tile" href="itinerary.html?id=${encodeURIComponent(it.id)}">
+        <img loading="lazy" src="images/placeholders/03.svg" alt="Abstract placeholder image">
+        <div class="meta">
+          <p class="title">${Site.escapeHTML(it.title)}</p>
+          <p class="caption">${Site.formatDate(it.date)} · ${Site.escapeHTML(it.excerpt)}</p>
+        </div>
+      </a>
+    `).join("");
+  }
+  document.getElementById("q").addEventListener("input", apply);
+  apply();
+})().catch(console.error);
+</script>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

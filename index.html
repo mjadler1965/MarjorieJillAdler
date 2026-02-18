@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>Marjorie J. Adler — Photography & Writing</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="hero" aria-label="Intro">
+    <div>
+      <p class="kicker">MarjorieJAdler</p>
+      <h1 class="h1">Photography and writing shaped by travel, art, and social justice.</h1>
+      <p class="sub">
+        I’m retired, always planning my next trip, and always paying attention. My tastes live somewhere between
+        mid-century clarity, boho warmth, and Japanese restraint. I’m a contemporary art person, a news junkie,
+        and an unapologetic puzzle lover.
+      </p>
+      <div class="btnrow" style="margin-top:16px">
+        <a class="btn" href="photography.html">Explore photography →</a>
+        <a class="btn" href="writing.html">Read writing →</a>
+        <a class="btn" href="itineraries.html">Browse itineraries →</a>
+      </div>
+    </div>
+    <div class="pills" aria-label="Site themes">
+      <span class="pill"><b>Minimal</b> layout</span>
+      <span class="pill"><b>Art-forward</b> gallery</span>
+      <span class="pill"><b>Readable</b> essays</span>
+      <span class="pill"><b>Community</b> comments</span>
+      <span class="pill"><b>Netlify</b> deploy</span>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Featured photography">
+    <h2>Featured photography</h2>
+    <div class="controls">
+      <div class="search">
+        <input id="photoSearch" type="search" placeholder="Search photos (title, tags, location)..." autocomplete="off" />
+      </div>
+      <div class="filters">
+        <select id="photoTag" aria-label="Filter by tag"></select>
+      </div>
+    </div>
+    <div id="photoGrid" class="gallery" aria-label="Photo gallery grid"></div>
+  </section>
+
+  <section class="section" aria-label="Latest writing">
+    <h2>Latest writing</h2>
+    <div id="writingGrid" class="gallery" aria-label="Writing grid"></div>
+  </section>
+</main>
+
+<script>
+(async function(){
+  const photos = await Site.loadJSON("data/photos.json");
+  const posts = await Site.loadJSON("data/posts.json");
+
+  // Featured photos: first 12
+  const featured = photos.slice(0, 12);
+
+  const tags = [...new Set(photos.flatMap(p => p.tags || []))].sort();
+  Site.buildOptions(document.getElementById("photoTag"), tags, "all");
+
+  const grid = document.getElementById("photoGrid");
+  function apply(){
+    const q = document.getElementById("photoSearch").value;
+    const tag = document.getElementById("photoTag").value;
+    const filtered = featured.filter(p => Site.matchesQuery(p, q) && (tag==="all" || (p.tags||[]).includes(tag)));
+    Site.renderTiles(filtered, grid, (p) => `photo.html?id=${encodeURIComponent(p.id)}`);
+  }
+  document.getElementById("photoSearch").addEventListener("input", apply);
+  document.getElementById("photoTag").addEventListener("change", apply);
+  apply();
+
+  // Writing tiles (latest 3)
+  const writingMount = document.getElementById("writingGrid");
+  const sorted = posts.slice().sort((a,b)=> new Date(b.date)-new Date(a.date)).slice(0,3);
+  writingMount.innerHTML = sorted.map(p => `
+    <a class="tile" href="post.html?id=${encodeURIComponent(p.id)}" aria-label="${Site.escapeHTML ? Site.escapeHTML(p.title) : p.title}">
+      <img loading="lazy" src="images/placeholders/01.svg" alt="Abstract placeholder image">
+      <div class="meta">
+        <p class="title">${p.title}</p>
+        <p class="caption">${Site.formatDate(p.date)} · ${p.category} · ${p.excerpt}</p>
+      </div>
+    </a>
+  `).join("");
+})().catch(err => {
+  console.error(err);
+  document.getElementById("photoGrid").innerHTML = '<div class="notice"><b>Setup note:</b> Run this site via a local server (or Netlify). Opening the HTML files directly may block JSON loading.</div>';
+});
+</script>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

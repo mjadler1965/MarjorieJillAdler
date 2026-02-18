@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>Photo — Marjorie J. Adler</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="section" aria-label="Photo detail">
+    <div class="btnrow">
+      <a class="btn" href="photography.html">← Back to photography</a>
+    </div>
+
+    <div id="mount"></div>
+
+    <div id="comments" class="section" aria-label="Comments">
+      <h2>Comments</h2>
+    </div>
+  </section>
+</main>
+
+<script>
+(async function(){
+  const id = Site.getParam("id");
+  const photos = await Site.loadJSON("data/photos.json");
+  const p = photos.find(x => x.id === id) || photos[0];
+
+  const mount = document.getElementById("mount");
+  mount.innerHTML = `
+    <div class="detail-hero">
+      <div>
+        <img src="${Site.escapeHTML(p.image)}" alt="${Site.escapeHTML(p.alt || p.title)}">
+      </div>
+      <aside class="detail-box" aria-label="Photo details">
+        <h2>${Site.escapeHTML(p.title)}</h2>
+        <div class="row"><span>Date</span><span>${Site.formatDate(p.date)}</span></div>
+        <div class="row"><span>Location</span><span>${Site.escapeHTML(p.location || "")}</span></div>
+        <div class="row"><span>Tags</span><span>${Site.escapeHTML((p.tags||[]).join(", "))}</span></div>
+        <div class="row"><span>Note</span><span>${Site.escapeHTML(p.caption || "")}</span></div>
+        <div class="btnrow">
+          <a class="btn" href="contact.html">Contact about this print →</a>
+        </div>
+        <p class="small" style="margin:10px 0 0">
+          Replace placeholders with your actual photo files (see SETUP.md).
+        </p>
+      </aside>
+    </div>
+  `;
+
+  const cfg = window.GISCUS || {};
+  Site.injectGiscus({
+    term: `photo:${p.id}`,
+    repo: cfg.repo,
+    repoId: cfg.repoId,
+    category: cfg.category,
+    categoryId: cfg.categoryId
+  });
+})().catch(console.error);
+</script>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

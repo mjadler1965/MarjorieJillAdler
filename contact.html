@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>Contact — Marjorie J. Adler</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="section">
+    <h2>Contact</h2>
+    <div class="card prose">
+      <p class="kicker">Say hello</p>
+      <h1>Contact me</h1>
+      <p>If you’d like to ask about a print, a piece of writing, or an itinerary, this is the easiest way to reach me.</p>
+
+      <form name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit">Send</button>
+        <p class="small">This form uses Netlify Forms. No extra setup required after deployment.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

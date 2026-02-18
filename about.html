@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photography and writing by Marjorie J. Adler.">
+  <title>About — Marjorie J. Adler</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="name">Marjorie J. Adler</span>
+        <span class="tagline">Photography · Writing · Itineraries</span>
+      </a>
+      <div class="navlinks">
+        <a href="photography.html">Photography</a>
+        <a href="writing.html">Writing</a>
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  
+<main class="container">
+  <section class="section">
+    <h2>About</h2>
+    <div class="card prose">
+      <p class="kicker">A little about me</p>
+      <h1>Hi — I’m Marjorie.</h1>
+      <p>
+        I’m retired, and I travel often. I build itineraries that are structured enough to feel intentional and flexible enough to feel alive.
+        My north stars are feminism and social justice. I care about who gets heard, who gets protected, and whose stories make it into the record.
+      </p>
+      <p>
+        Aesthetically, I gravitate toward mid-century lines, boho textures, and Japanese restraint—especially when those sensibilities make space for quiet,
+        contemporary work. I love museums, street-level details, and the little compositional puzzles that show up in light, signage, and architecture.
+      </p>
+      <p>
+        I’m also a news junkie and a puzzle person. That combination keeps me curious, skeptical, and always looking for the pattern beneath the headline.
+      </p>
+      <blockquote>
+        This site is a home for photographs, essays, and practical itineraries—with room for conversation in the comments.
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+
+  <footer class="container footer" aria-label="Footer">
+    <div>© <span id="year"></span> Marjorie J. Adler</div>
+    <div class="small">Minimalist + artistic. Built for Netlify. Comments powered by Giscus.</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/config.js"></script>
+  <script>
+    Site.setActiveNav();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
